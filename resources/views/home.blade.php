@@ -6,7 +6,6 @@
             <img src="{{ asset('images/crown.svg') }}" class="crown" alt="">
             <div class="one-big">1</div>
         </div>
-        <div class="eyebrow">Winter Wonederland</div>
         <h1 class="script-title">Ханна е<br>една година!</h1>
         <p class="subtitle">Помогнете да го запаметиме нејзиниот прв роденден. Споделете ги моментите што ќе ги фатите!</p>
 

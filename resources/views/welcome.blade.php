@@ -6,7 +6,6 @@
             <div class="one-badge">1</div>
             <img src="{{ asset('images/bow.svg') }}" class="badge-bow" alt="">
         </div>
-        <div class="eyebrow" style="margin-top:30px">Winter Wonederland</div>
 
         <h1 class="script-title">Добредојдовте на<br>роденденот на Ханна!</h1>
         <p class="subtitle">Внесете го вашето име за да знаеме од кого се сликите.</p>
