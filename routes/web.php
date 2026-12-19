@@ -4,7 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\PhotoController;
 
-Route::get('/', [GuestController::class, 'index'])->name('welcome');
+Route::get('/',function() {
+    if(session()->has('guest_id')){
+        return redirect('/home');
+    }
+});
 
 Route::post('/join', [GuestController::class, 'join'])->name('join');
 
