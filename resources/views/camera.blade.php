@@ -20,7 +20,7 @@
                 </div>
                 <img src="{{ asset('images/bow.svg') }}" class="cam-bow" alt="">
                 <img src="{{ asset('images/bear.svg') }}" class="bear cam-bear" alt="">
-                <span class="camera-pill">Ханна е годинка ♡</span>
+                <span class="camera-pill">Ханна е ЕДНА ♡</span>
             </div>
 
             <button type="button" class="shutter" id="capture" aria-label="Сликај"></button>
@@ -37,7 +37,11 @@
             <div class="polaroid">
                 <img src="{{ asset('images/bow.svg') }}" class="bow-small" alt="">
                 <img alt="Преглед на слика" class="shot" id="preview">
+                <button type="button" class="delete-photo" id="deletePhoto" aria-label="Избриши ја сликата">
+                    <img src="{{ asset('images/trash.svg') }}" alt="">
+                </button>
             </div>
+            <div class="thumbs" id="thumbs"></div>
             <img src="{{ asset('images/bear.svg') }}" class="bear preview-bear" alt="">
 
             <form action="{{ route('photos.store') }}" method="POST" enctype="multipart/form-data" id="uploadForm">

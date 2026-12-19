@@ -5,11 +5,17 @@ const preview = document.getElementById("preview");
 const captureButton = document.getElementById("capture");
 const flipButton = document.getElementById("flip");
 const retakeButton = document.getElementById("retake");
+const deleteButton = document.getElementById("deletePhoto");
+const thumbsBox = document.getElementById("thumbs");
 const uploadForm = document.getElementById("uploadForm");
 const photoInput = document.getElementById("photoInput");
 
 let cameraStream = null;
 let facingMode = "environment";
+
+let files = [];
+let current = 0;
+let urls = [];
 
 function stopCamera() {
     if (cameraStream) {
@@ -33,17 +39,56 @@ async function startCamera() {
     }
 }
 
-function showPreview(src) {
-    preview.src = src;
+function syncInput() {
+    const transfer = new DataTransfer();
+    files.forEach((file) => transfer.items.add(file));
+    photoInput.files = transfer.files;
+}
+
+function clearUrls() {
+    urls.forEach((url) => URL.revokeObjectURL(url));
+    urls = [];
+}
+
+function render() {
+    if (files.length === 0) {
+        resetToCamera();
+        return;
+    }
+
+    clearUrls();
+    urls = files.map((file) => URL.createObjectURL(file));
+
+    current = Math.min(current, files.length - 1);
+    preview.src = urls[current];
+
+    thumbsBox.innerHTML = "";
+    if (files.length > 1) {
+        urls.forEach((url, index) => {
+            const thumb = document.createElement("button");
+            thumb.type = "button";
+            thumb.className = "thumb" + (index === current ? " active" : "");
+            thumb.setAttribute("aria-label", `Слика ${index + 1}`);
+            thumb.innerHTML = `<img src="${url}" alt="">`;
+            thumb.addEventListener("click", () => {
+                current = index;
+                render();
+            });
+            thumbsBox.appendChild(thumb);
+        });
+    }
+
+    syncInput();
     page.classList.add("has-photo");
     stopCamera();
 }
 
 function resetToCamera() {
-    if (preview.src.startsWith("blob:")) {
-        URL.revokeObjectURL(preview.src);
-    }
+    clearUrls();
+    files = [];
+    current = 0;
     preview.removeAttribute("src");
+    thumbsBox.innerHTML = "";
     photoInput.value = "";
     page.classList.remove("has-photo");
     startCamera();
@@ -67,15 +112,13 @@ captureButton.addEventListener("click", () => {
                 return;
             }
 
-            const file = new File([blob], `ханна-${Date.now()}.jpg`, {
-                type: "image/jpeg",
-            });
-
-            const transfer = new DataTransfer();
-            transfer.items.add(file);
-            photoInput.files = transfer.files;
-
-            showPreview(URL.createObjectURL(blob));
+            files = [
+                new File([blob], `ханна-${Date.now()}.jpg`, {
+                    type: "image/jpeg",
+                }),
+            ];
+            current = 0;
+            render();
         },
         "image/jpeg",
         0.9,
@@ -89,14 +132,24 @@ flipButton.addEventListener("click", () => {
 
 retakeButton.addEventListener("click", resetToCamera);
 
+deleteButton.addEventListener("click", () => {
+    files.splice(current, 1);
+    if (current >= files.length) {
+        current = Math.max(files.length - 1, 0);
+    }
+    render();
+});
+
 photoInput.addEventListener("change", () => {
     if (photoInput.files.length > 0) {
-        showPreview(URL.createObjectURL(photoInput.files[0]));
+        files = Array.from(photoInput.files);
+        current = 0;
+        render();
     }
 });
 
 uploadForm.addEventListener("submit", (event) => {
-    if (photoInput.files.length === 0) {
+    if (files.length === 0) {
         event.preventDefault();
         alert("Прво сликајте или изберете слика.");
     }
