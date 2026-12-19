@@ -158,7 +158,10 @@ uploadForm.addEventListener("submit", (event) => {
 window.addEventListener("pagehide", stopCamera);
 
 if (new URLSearchParams(window.location.search).get("upload") === "1") {
-    photoInput.click();
+    const uploadLink = document.querySelector(".upload-link");
+    if (uploadLink) {
+        uploadLink.classList.add("pulse");
+    }
 }
 
 startCamera();

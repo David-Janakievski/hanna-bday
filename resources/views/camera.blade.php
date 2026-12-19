@@ -20,7 +20,7 @@
                 </div>
                 <img src="{{ asset('images/bow.svg') }}" class="cam-bow" alt="">
                 <img src="{{ asset('images/bear.svg') }}" class="bear cam-bear" alt="">
-                <span class="camera-pill">Ханна е ЕДНА ♡</span>
+                <span class="camera-pill">Баш сте убави ♡</span>
             </div>
 
             <button type="button" class="shutter" id="capture" aria-label="Сликај"></button>
