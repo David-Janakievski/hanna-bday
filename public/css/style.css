@@ -43,8 +43,6 @@ img {
     max-width: 100%;
 }
 
-/* ---------- Page card ---------- */
-
 .page {
     position: relative;
     overflow: hidden;
@@ -65,7 +63,6 @@ img {
     flex-direction: column;
 }
 
-/* scattered hand-drawn hearts */
 .page::before {
     content: "";
     position: absolute;
@@ -86,7 +83,6 @@ img {
         14% 90%;
 }
 
-/* satin ribbons curling in from the bottom corners */
 .page::after {
     content: "";
     position: absolute;
@@ -106,8 +102,6 @@ img {
     position: relative;
     z-index: 1;
 }
-
-/* ---------- Typography ---------- */
 
 .eyebrow {
     text-align: center;
@@ -144,8 +138,6 @@ img {
     max-width: 290px;
 }
 
-/* ---------- Decorations ---------- */
-
 .bow-top {
     display: block;
     width: 150px;
@@ -157,7 +149,6 @@ img {
     pointer-events: none;
 }
 
-/* welcome */
 .badge-wrap {
     position: relative;
     width: 124px;
@@ -200,7 +191,6 @@ img {
     margin-top: 108px;
 }
 
-/* home */
 .hero {
     position: relative;
     width: 250px;
@@ -244,10 +234,9 @@ img {
     font-weight: 700;
     font-size: 100px;
     line-height: 0.9;
+    margin-bottom: 45px;
     color: var(--burgundy);
 }
-
-/* ---------- Buttons ---------- */
 
 .btn {
     display: flex;
@@ -314,8 +303,6 @@ img {
     height: 24px;
 }
 
-/* ---------- Form fields ---------- */
-
 .field {
     position: relative;
     margin-top: 12px;
@@ -366,8 +353,6 @@ textarea::placeholder {
     border-radius: 14px;
     padding: 10px;
 }
-
-/* ---------- Camera screen ---------- */
 
 .page-camera {
     background: radial-gradient(
@@ -517,7 +502,6 @@ textarea::placeholder {
     cursor: pointer;
 }
 
-/* state: after a photo was taken / picked */
 .preview-screen {
     display: none;
 }
@@ -544,8 +528,6 @@ textarea::placeholder {
         var(--heart), var(--heart), var(--heart), var(--heart), var(--heart),
         var(--heart);
 }
-
-/* ---------- Preview screen ---------- */
 
 .polaroid {
     position: relative;
@@ -591,8 +573,6 @@ textarea::placeholder {
 .wish-input {
     margin-top: 6px;
 }
-
-/* ---------- Album ---------- */
 
 .album-title {
     font-weight: 800;
@@ -682,8 +662,6 @@ textarea::placeholder {
     text-align: center;
 }
 
-/* ---------- Single photo ---------- */
-
 .single-photo {
     width: 100%;
     border: 8px solid #fff;
@@ -713,8 +691,6 @@ textarea::placeholder {
     }
 }
 
-/* ---------- Footer ---------- */
-
 .site-footer {
     text-align: center;
     margin: 0 0 16px;
@@ -728,8 +704,6 @@ textarea::placeholder {
     color: var(--raspberry);
     text-decoration: underline;
 }
-
-/* ---------- Delete photo before upload ---------- */
 
 .delete-photo {
     position: absolute;
