@@ -6,13 +6,13 @@
             <a href="{{ route('home') }}" class="back-link">Назад</a>
             <img src="{{ asset('images/snowflake.svg') }}" class="snow" alt="">
         </div>
-        <h1 class="album-title">Албумот на Ханна ♡</h1>
+        <h1 class="album-title">Албумот на Ханна</h1>
 
         <nav class="segmented">
-            <a href="{{ route('album', ['sort' => 'newest']) }}"
-                class="{{ $sort !== 'person' ? 'active' : '' }}">По датум</a>
-            <a href="{{ route('album', ['sort' => 'person']) }}"
-                class="{{ $sort === 'person' ? 'active' : '' }}">По човек</a>
+            <a href="{{ route('album', ['sort' => 'newest']) }}" class="{{ $sort !== 'person' ? 'active' : '' }}">По
+                датум</a>
+            <a href="{{ route('album', ['sort' => 'person']) }}" class="{{ $sort === 'person' ? 'active' : '' }}">По
+                човек</a>
         </nav>
 
         <p class="sort-line">
@@ -46,7 +46,7 @@
         <div class="pagination-wrap">{{ $photos->links() }}</div>
 
         <a href="{{ route('camera') }}" class="btn" style="margin-top:auto">
-            <img src="{{ asset('images/camera-white.svg') }}" class="btn-icon" alt=""> Сликајте ♡
+            <img src="{{ asset('images/camera-white.svg') }}" class="btn-icon" alt=""> Сликајте
         </a>
     </div>
 @endsection

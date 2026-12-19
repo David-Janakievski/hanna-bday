@@ -14,7 +14,7 @@
             @csrf
             <div class="field welcome-field">
                 <img src="{{ asset('images/bear.svg') }}" class="bear bear-welcome" alt="">
-                <label class="field-label" for="name">Вашето име ♡</label>
+                <label class="field-label" for="name">Вашето име</label>
                 <input type="text" id="name" name="name" maxlength="40" required
                     placeholder="Внесете го вашето име">
             </div>

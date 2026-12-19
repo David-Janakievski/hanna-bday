@@ -6,7 +6,7 @@
         <div class="camera-screen">
             <div class="camera-header">
                 <a href="{{ route('home') }}">Назад</a>
-                <span class="camera-title">Насмевнете се! ♡</span>
+                <span class="camera-title">Насмевнете се!</span>
                 <button type="button" id="flip">Сврти</button>
             </div>
 
@@ -50,7 +50,7 @@
                 <label class="wish-label" for="caption">Мала желба (опционално)</label>
                 <input type="text" id="caption" name="caption" class="wish-input" maxlength="200"
                     placeholder="Среќен прв роденден… ♡">
-                <button class="btn" type="submit">Додадете во албумот ♡</button>
+                <button class="btn" type="submit">Додадете во албумот </button>
             </form>
         </div>
     </div>

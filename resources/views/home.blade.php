@@ -10,11 +10,11 @@
         <p class="subtitle">Помогнете да го запаметиме нејзиниот прв роденден. Споделете ги моментите што ќе ги фатите!</p>
 
         <a href="{{ route('camera') }}" class="btn">
-            <img src="{{ asset('images/camera-white.svg') }}" class="btn-icon" alt=""> Сликајте ♡
+            <img src="{{ asset('images/camera-white.svg') }}" class="btn-icon" alt=""> Сликајте
         </a>
         <a href="{{ route('camera', ['upload' => 1]) }}" class="btn btn-outline">
             <img src="{{ asset('images/upload.svg') }}" class="btn-icon" alt=""> Прикачете од телефон
         </a>
-        <a href="{{ route('album') }}" class="btn-link">Погледнете ги сите фотографии ♡</a>
+        <a href="{{ route('album') }}" class="btn-link">Погледнете ги сите фотографии</a>
     </div>
 @endsection
