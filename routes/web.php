@@ -8,6 +8,7 @@ Route::get('/',function() {
     if(session()->has('guest_id')){
         return redirect('/home');
     }
+    return view('welcome');
 });
 
 Route::post('/join', [GuestController::class, 'join'])->name('join');
